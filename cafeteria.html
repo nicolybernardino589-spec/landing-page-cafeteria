@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doce Prosa | Café & Confeitaria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    /* Paleta de cores em Tons de Rosa e Creme */
+    :root {
+      --bg: #fdf8f7;          /* Fundo creme com toque rosado bem leve */
+      --surface: #ffffff;
+      --surface-2: #fbeae7;    /* Rosa pastel bem claro para destaques */
+      --text: #3a2223;         /* Marrom avermelhado escuro para contraste */
+      --muted: #7c5f61;        /* Rosa queimado acinzentado */
+      --primary: #d47a85;      /* Rosa principal elegante */
+      --primary-dark: #9e4f59; /* Rosa escuro/Vinho para botões e foco */
+      --line: #f1dadb;
+      --radius: 18px;
+      --shadow: 0 18px 45px rgba(58, 34, 35, 0.06);
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; border-radius: var(--radius); }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    .container {
+      width: min(100% - 2rem, var(--max));
+      margin: 0 auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--primary);
+      color: white;
+      padding: 0.75rem 1rem;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      background: rgba(253, 248, 247, 0.88);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-weight: 700;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #e8a7b0);
+      display: grid;
+      place-items: center;
+      color: white;
+      box-shadow: var(--shadow);
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      padding: 0.45rem 0.75rem;
+      border-radius: 999px;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background: var(--surface-2);
+      outline: none;
+    }
+
+    .hero {
+      padding: 5rem 0 3rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 1rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--primary-dark);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    h1, h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      line-height: 1.08;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 5vw, 4.2rem);
+      margin-bottom: 1rem;
+      max-width: 15ch;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      max-width: 58ch;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0.85rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background: var(--primary-dark);
+      outline: none;
+    }
+
+    .btn-secondary {
+      border-color: var(--line);
+      background: var(--surface);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      outline: none;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 1.4rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card img {
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }
+
+    .hero-card strong { display: block; margin-bottom: 0.35rem; }
+    .hero-card p { margin: 0; font-size: 0.96rem; }
+
+    section {
+      padding: 2.5rem 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .section-head p { color: var(--muted); max-width: 55ch; }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card .icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-2);
+      color: var(--primary-dark);
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .gallery figure {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 0;
+    }
+
+    .gallery figcaption {
+      padding: 0.9rem 1rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .pricing-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    table { min-width: 720px; }
+    th, td {
+      padding: 1rem 1.1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+    th {
+      background: var(--surface-2);
+      font-size: 0.95rem;
+    }
+    tbody tr:nth-child(even) { background: rgba(212, 122, 133, 0.05); }
+    tbody tr:hover { background: rgba(212, 122, 133, 0.09); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 1.5rem;
+    }
+
+    .contact-box,
+    form {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    label {
+      display: grid;
+      gap: 0.4rem;
+      font-weight: 500;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: 2px solid rgba(212, 122, 133, 0.2);
+      border-color: var(--primary);
+    }
+
+    input::placeholder,
+    textarea::placeholder { color: #baaaab; }
+
+    .contact-box ul {
+      display: grid;
+      gap: 0.8rem;
+      margin-top: 1rem;
+      color: var(--muted);
+    }
+
+    .site-footer {
+      padding: 2rem 0 3rem;
+      color: var(--muted);
+    }
+
+    .footer-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--line);
+      padding-top: 1.4rem;
+    }
+
+    .top-link {
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .note {
+      margin-top: 0.8rem;
+      padding: 1rem;
+      background: var(--surface-2);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .contact-grid,
+      .benefits,
+      .gallery {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-grid > :first-child,
+      .contact-grid > :first-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav,
+      .section-head,
+      .footer-line {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero {
+        padding-top: 3rem;
+      }
+
+      .hero-grid,
+      .benefits,
+      .gallery,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 0.45rem;
+      }
+
+      h1 {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header" id="topo">
+    <div class="container nav">
+      <a class="brand" href="#topo">
+        <span class="brand-mark">🍰</span>
+        <span>Doce Prosa</span>
+      </a>
+
+      <nav aria-label="Principal">
+        <ul class="nav-links">
+          <li><a href="#diferenciais">Diferenciais</a></li>
+          <li><a href="#galeria">Ambiente</a></li>
+          <li><a href="#cardapio">Cardápio</a></li>
+          <li><a href="#contato">Reservas & Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Cafeteria & Confeitaria Artesanal</span>
+          <h1>O lado mais doce da sua rotina</h1>
+          <p>
+            Um espaço acolhedor e instagramável decorado para quem ama cafés especiais bem extraídos combinados com doces e salgados finos feitos com muito carinho.
+          </p>
+          <div class="cta-group">
+            <a class="btn btn-primary" href="#cardapio">Ver Menu</a>
+            <a class="btn btn-secondary" href="#contato">Encomendas & Reservas</a>
+          </div>
+          <div class="note">
+            <strong>Atualização bem-sucedida:</strong> Substituímos com sucesso a imagem de destaque do cabeçalho por uma bela vista exterior da entrada principal da cafeteria.
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Destaque da semana">
+          <img
+            src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=900&q=80"
+            alt="Fachada charmosa da cafeteria com mesas e cadeiras na esplanada exterior"
+            width="900"
+            height="1125"
+            loading="lazy"
+          />
+          <strong>A Nossa Fachada Acolhedora</strong>
+          <p>Venha conhecer o nosso cantinho na Alameda das Flores. Uma esplanada charmosa perfeita para os dias ensolarados!</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="diferenciais">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>O que nos torna especiais</h2>
+          </div>
+          <p>Unimos a técnica da confeitaria artesanal com grãos selecionados para proporcionar uma pausa leve e saborosa no seu dia.</p>
+        </div>
+
+        <div class="benefits">
+          <article class="card">
+            <div class="icon">🌸</div>
+            <h3>Espaço Afetivo</h3>
+            <p>Ambiente leve, charmoso e cheio de cantinhos perfeitos para fotos, ler um livro ou bater um papo demorado.</p>
+          </article>
+          <article class="card">
+            <div class="icon">🧁</div>
+            <h3>Doces Artesanais</h3>
+            <p>Produção diária e com ingredientes premium. Opções tradicionais, além de receitas sem glúten e sem lactose.</p>
+          </article>
+          <article class="card">
+            <div class="icon">🍓</div>
+            <h3>Frutas Selecionadas</h3>
+            <p>Trabalhamos com produtores locais para garantir morangos, amoras e mirtilos sempre frescos nas nossas sobremesas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Nosso Cantinho</h2>
+          </div>
+          <p>Encante-se com os detalhes do nosso salão e as delícias que preparamos todas as manhãs.</p>
+        </div>
+
+        <div class="gallery">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=800&q=80" alt="Balcão decorado da cafeteria com tons claros" width="800" height="600" loading="lazy">
+            <figcaption>Vitrine de doces do dia.</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80" alt="Bolo de chocolate decorado" width="800" height="600" loading="lazy">
+            <figcaption>Bolos festivos e porções.</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" alt="Xícara de cappuccino com espuma perfeita" width="800" height="600" loading="lazy">
+            <figcaption>Cafés especiais cremosos.</figcaption>
+          </figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=800&q=80" alt="Macarons coloridos dispostos em linha" width="800" height="600" loading="lazy">
+            <figcaption>Macarons franceses artesanais.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="cardapio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Menu de Delícias</h2>
+          </div>
+          <p>Uma seleção dos nossos maiores sucessos para adoçar o seu paladar e aquecer o coração.</p>
+        </div>
+
+        <div class="pricing-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Tipo</th>
+                <th>Descrição</th>
+                <th>Preço</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pink Latte de Baunilha</td>
+                <td>Cafeteria</td>
+                <td>Leite vaporizado com extrato natural de beterraba e baunilha (sem café)</td>
+                <td>R$ 13,00</td>
+              </tr>
+              <tr>
+                <td>Fatia Red Velvet Real</td>
+                <td>Confeitaria</td>
+                <td>Massa aveludada recheada e coberta com autêntico frosting de cream cheese</td>
+                <td>R$ 18,50</td>
+              </tr>
+              <tr>
+                <td>Eclair de Pistache</td>
+                <td>Confeitaria</td>
+                <td>Massa choux recheada com creme aveludado de pistache e cobertura fina</td>
+                <td>R$ 16,00</td>
+              </tr>
+              <tr>
+                <td>Soda Italiana de Frutas Vermelhas</td>
+                <td>Bebida Fria</td>
+                <td>Xarope artesanal de amora e morango, água gaseificada e muito gelo</td>
+                <td>R$ 11,50</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container contact-grid">
+        <div class="contact-box">
+          <h2>Fale Conosco</h2>
+          <p>Quer encomendar um bolo inteiro para aniversário, reservar mesas ou tirar dúvidas sobre o nosso menu? Escreva para nós!</p>
+          <ul>
+            <li>✉️ Email: ola@doceprosa.com.br</li>
+            <li>📞 Telefone: (11) 97777-6666</li>
+            <li>📍 Endereço: Alameda das Flores, 120 - Jardim Rosas</li>
+            <li>🕒 Horário: Quarta a Domingo, das 9h às 19h</li>
+          </ul>
+        </div>
+
+        <form action="#" method="POST">
+          <label>
+            Seu Nome
+            <input type="text" placeholder="Digite seu nome completo" required />
+          </label>
+
+          <label>
+            Seu Email
+            <input type="email" placeholder="nome@exemplo.com" required />
+          </label>
+
+          <label>
+            Assunto do Atendimento
+            <select>
+              <option>Encomendas (Bolos/Doces)</option>
+              <option>Reserva de Mesa</option>
+              <option>Dúvidas e Cardápio</option>
+              <option>Outros Assuntos</option>
+            </select>
+          </label>
+
+          <label>
+            Sua Mensagem
+            <textarea rows="5" placeholder="Conte-nos o que você precisa..."></textarea>
+          </label>
+
+          <button class="btn btn-primary" type="submit">Enviar Mensagem</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-line">
+      <p>Desenvolvido por: Nicoly Bernardino da Silva | Atividade Web 2026</p>
+      <a class="top-link" href="#topo">Voltar ao topo</a>
+    </div>
+  </footer>
+</body>
+</html>
